@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUp, Mail, Linkedin, Instagram, MapPin, Sparkles, ShieldCheck } from 'lucide-react';
 import { COMPANY_INFO, NAV_LINKS, SERVICES, INDUSTRIES } from '@/data/companyContent';
+import { getAssetPath } from '@/lib/utils';
 
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
@@ -23,7 +24,7 @@ export const Footer: React.FC = () => {
           <div className="lg:col-span-2 flex flex-col gap-6">
             <div className="flex items-center gap-3.5">
               <div className="w-10 h-10 rounded-xl bg-dark-900 border border-white/10 p-1.5 flex items-center justify-center">
-                <Image src="/logo.png" alt="KIEY VERSE" width={36} height={36} className="object-contain" />
+                <Image src={getAssetPath('/logo.png')} alt="KIEY VERSE" width={36} height={36} className="object-contain" />
               </div>
               <div className="flex flex-col">
                 <span className="font-display font-black text-xl tracking-wider text-white">

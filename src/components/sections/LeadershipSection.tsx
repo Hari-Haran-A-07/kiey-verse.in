@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import { Linkedin, Sparkles, CheckCircle2, ArrowUpRight } from 'lucide-react';
 import { LEADERS, COMPANY_INFO } from '@/data/companyContent';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { getAssetPath } from '@/lib/utils';
 
 export const LeadershipSection: React.FC = () => {
   return (
@@ -46,7 +47,7 @@ export const LeadershipSection: React.FC = () => {
                     style={{ borderColor: `${leader.accentColor}60` }}
                   >
                     <Image
-                      src={leader.image}
+                      src={getAssetPath(leader.image)}
                       alt={`${leader.name} - ${leader.role}`}
                       width={200}
                       height={200}

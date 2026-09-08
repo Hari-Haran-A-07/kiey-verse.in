@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import { Quote, Linkedin, ShieldCheck, Sparkles, CheckCircle2, ArrowUpRight } from 'lucide-react';
 import { LEADERS, COMPANY_INFO } from '@/data/companyContent';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { getAssetPath } from '@/lib/utils';
 
 export const CEOSpotlightSection: React.FC = () => {
   const ceo = LEADERS[0]; // Vijayalakshmi
@@ -37,7 +38,7 @@ export const CEOSpotlightSection: React.FC = () => {
             <div className="relative rounded-3xl p-1.5 bg-gradient-to-br from-brand-purple via-brand-violet to-brand-blue/40 shadow-2xl shadow-brand-purple/20 group-hover:shadow-brand-purple/40 transition-all duration-500">
               <div className="relative rounded-[22px] overflow-hidden bg-dark-950 aspect-[4/5] flex items-center justify-center">
                 <Image
-                  src={ceo.image}
+                  src={getAssetPath(ceo.image)}
                   alt={`${ceo.name} - ${ceo.role}`}
                   width={600}
                   height={750}

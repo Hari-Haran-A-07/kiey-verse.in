@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ArrowUpRight, Sparkles } from 'lucide-react';
 import { NAV_LINKS, COMPANY_INFO } from '@/data/companyContent';
-import { cn } from '@/lib/utils';
+import { cn, getAssetPath } from '@/lib/utils';
 
 export const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -49,7 +49,7 @@ export const Navbar: React.FC = () => {
           <Link href="/" className="flex items-center gap-3.5 group">
             <div className="relative w-10 h-10 rounded-xl overflow-hidden bg-dark-900 border border-white/10 p-1.5 flex items-center justify-center group-hover:border-brand-purple/50 transition-colors shadow-lg">
               <Image
-                src="/logo.png"
+                src={getAssetPath('/logo.png')}
                 alt="KIEY VERSE Logo"
                 width={36}
                 height={36}

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Plus_Jakarta_Sans, Syne } from 'next/font/google';
 import './globals.css';
 import { organizationSchema } from '@/data/schemaData';
+import { getAssetPath } from '@/lib/utils';
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -102,6 +103,8 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark scroll-smooth">
       <head>
+        <link rel="icon" href={getAssetPath('/logo.png')} />
+        <link rel="apple-touch-icon" href={getAssetPath('/logo.png')} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
