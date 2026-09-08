@@ -32,7 +32,7 @@ export const organizationSchema = {
         {
           "@type": "Person",
           "name": "Easwary",
-          "jobTitle": "Cofounder & COO",
+          "jobTitle": "Cofounder & CEO",
           "worksFor": {
             "@id": "https://kieyverse.in/#organization"
           },
