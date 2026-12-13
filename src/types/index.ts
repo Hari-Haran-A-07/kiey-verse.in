@@ -98,4 +98,6 @@ export interface InsightItem {
   date: string;
   color: string;
   tags: string[];
+  highlights?: string[];
+  content?: string[];
 }

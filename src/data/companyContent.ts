@@ -569,7 +569,17 @@ export const THOUGHT_INSIGHTS: InsightItem[] = [
     summary: "Why forward-thinking enterprises in 2026 are abandoning rigid credentialism in favor of pre-vetted competency pipelines.",
     date: "2026 Strategy",
     color: "#A100FF",
-    tags: ["Recruitment", "HR Tech", "Startups"]
+    tags: ["Recruitment", "HR Tech", "Startups"],
+    highlights: [
+      "Pre-screened competency scorecards reduce unnecessary technical interview rounds by half.",
+      "Structured role intake prevents scope drift between hiring managers and sourcing teams.",
+      "30-60-90 day onboarding check-ins protect early retention and ramp-up velocity."
+    ],
+    content: [
+      "Fast-growing startups and mid-market enterprises lose weeks of momentum when hiring workflows rely solely on keyword-filtered resumes and unstructured multi-round interviews. By shifting to skill-first evaluation criteria, teams measure actual execution readiness upfront.",
+      "At KIEY VERSE, our six-stage recruitment workflow pairs deep role calibration with multi-tier pre-screening before a single candidate reaches your calendar. Hiring managers review calibrated profiles backed by practical assessments and verified credentials.",
+      "Organizations adopting competency-led pipelines see sharper offer acceptance rates, lower early attrition, and faster time-to-productivity across both IT and non-IT teams."
+    ]
   },
   {
     id: "insight-2",
@@ -579,7 +589,17 @@ export const THOUGHT_INSIGHTS: InsightItem[] = [
     summary: "A breakdown of multi-channel attribution frameworks that prioritize qualified pipeline revenue over vanity impressions.",
     date: "2026 Marketing",
     color: "#06B6D4",
-    tags: ["Performance Ads", "SEO", "Lead Gen"]
+    tags: ["Performance Ads", "SEO", "Lead Gen"],
+    highlights: [
+      "Pair intent-driven search SEO with conversion-focused landing pages to lower blended CAC.",
+      "Qualify inbound leads automatically before sales handoff to preserve team bandwidth.",
+      "Iterate ad creatives weekly against cost-per-qualified-meeting rather than raw click volume."
+    ],
+    content: [
+      "Impressions and raw click-through rates rarely reflect actual commercial traction. Sustainable digital growth depends on connecting paid media, technical SEO, and conversion-rate optimization directly to qualified pipeline milestones.",
+      "By combining high-intent search capture across Google with retargeting funnels on Meta and LinkedIn, businesses create compounding visibility across every stage of buyer evaluation.",
+      "When attribution dashboards track qualified inquiries through to closed deals, marketing budgets shift decisively toward the channels and creatives that deliver measurable revenue."
+    ]
   },
   {
     id: "insight-3",
@@ -589,7 +609,17 @@ export const THOUGHT_INSIGHTS: InsightItem[] = [
     summary: "Why the highest performing companies align their internal talent acquisition tightly with their external brand and web platforms.",
     date: "2026 Leadership",
     color: "#2563EB",
-    tags: ["Consulting", "Operations", "Growth"]
+    tags: ["Consulting", "Operations", "Growth"],
+    highlights: [
+      "Strong employer branding lowers outbound recruiting friction and attracts top specialists.",
+      "High-performing web flagships serve both enterprise buyers and prospective candidates.",
+      "Operational governance and legal compliance create durable foundations for pan-India scale."
+    ],
+    content: [
+      "Too many companies treat manpower resourcing and digital marketing as disconnected silos. In reality, your brand presence directly shapes candidate quality, just as internal execution talent determines customer retention.",
+      "When leadership synchronizes hiring roadmaps with demand generation and web architecture, every marketing campaign is backed by the operational capacity to deliver.",
+      "Whether engaging through dedicated enterprise retainers or strategic barter partnerships, aligning people, systems, and brand authority unlocks predictable multi-quarter growth."
+    ]
   }
 ];
 
