@@ -1,4 +1,4 @@
-import { ServiceItem, LeaderProfile, IndustryItem, RecruitmentStep, StrategicStep, LearningStep, MetricItem, InsightItem } from '@/types';
+import { ServiceItem, LeaderProfile, IndustryItem, RecruitmentStep, StrategicStep, LearningStep, MetricItem, InsightItem, FAQItem } from '@/types';
 
 export const COMPANY_INFO = {
   name: "KIEY VERSE",
@@ -620,6 +620,45 @@ export const THOUGHT_INSIGHTS: InsightItem[] = [
       "When leadership synchronizes hiring roadmaps with demand generation and web architecture, every marketing campaign is backed by the operational capacity to deliver.",
       "Whether engaging through dedicated enterprise retainers or strategic barter partnerships, aligning people, systems, and brand authority unlocks predictable multi-quarter growth."
     ]
+  }
+];
+
+export const FAQS: FAQItem[] = [
+  {
+    id: "faq-recruitment-turnaround",
+    category: "Recruitment",
+    question: "How quickly can KIEY VERSE deliver pre-screened candidates for IT and Non-IT roles?",
+    answer: "For urgent startup and enterprise requirements, our sourcing pipeline delivers initial pre-vetted candidate shortlists within 48 hours, with structured interview coordination and 30-60-90 day post-placement follow-ups."
+  },
+  {
+    id: "faq-engagement-models",
+    category: "Engagement",
+    question: "What is the difference between Direct Paid Services and the Mutual Growth Barter Model?",
+    answer: "Direct Paid Enterprise Services provide priority, full-scale dedicated staffing, marketing, and web development retainers. Our Mutual Growth Barter Model enables high-synergy startups to exchange complementary capabilities for manpower or marketing support while preserving runway."
+  },
+  {
+    id: "faq-coverage",
+    category: "Operations",
+    question: "Do you serve businesses outside Madurai and Tamil Nadu?",
+    answer: "Yes. While our headquarters is in Madurai, Tamil Nadu, KIEY VERSE operates Pan-India across major startup and industrial hubs and supports global remote and digital expansion engagements."
+  },
+  {
+    id: "faq-digital-roi",
+    category: "Digital Growth",
+    question: "How do you measure ROI on digital marketing and performance ad campaigns?",
+    answer: "We focus on qualified pipeline metrics rather than vanity impressions. Every Meta, Google, LinkedIn, and SEO engagement is tracked against lead quality, cost per acquisition (CAC), conversion velocity, and weekly attribution reporting."
+  },
+  {
+    id: "faq-nda",
+    category: "Compliance",
+    question: "How do you ensure confidentiality and compliance for enterprise accounts?",
+    answer: "Every recruitment mandate and marketing account operates under strict Non-Disclosure Agreements (NDAs), credential verification workflows, and legal compliance led by our executive leadership."
+  },
+  {
+    id: "faq-skill-dev",
+    category: "Skill Development",
+    question: "Are KIEY VERSE skill development tracks suited for corporate teams as well as job seekers?",
+    answer: "Yes. Our 5-step practical learning pathway serves both emerging professionals preparing for placement interviews and corporate teams upskilling in digital marketing, modern web tooling, and execution workflows."
   }
 ];
 

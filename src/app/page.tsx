@@ -18,6 +18,7 @@ import { ClientsPartnersSection } from '@/components/sections/ClientsPartnersSec
 import { VisionGlobalSection } from '@/components/sections/VisionGlobalSection';
 import { MetricsSection } from '@/components/sections/MetricsSection';
 import { InsightsSection } from '@/components/sections/InsightsSection';
+import { FAQSection } from '@/components/sections/FAQSection';
 import { ContactSection } from '@/components/sections/ContactSection';
 
 export default function HomePage() {
@@ -73,7 +74,10 @@ export default function HomePage() {
         {/* 14. Executive Insights & Thought Leadership */}
         <InsightsSection />
 
-        {/* 15. Dramatic High-Conversion Contact Desk */}
+        {/* 15. Frequently Asked Questions */}
+        <FAQSection />
+
+        {/* 16. Dramatic High-Conversion Contact Desk */}
         <ContactSection />
       </div>
 

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Plus_Jakarta_Sans, Syne } from 'next/font/google';
 import './globals.css';
-import { organizationSchema } from '@/data/schemaData';
+import { organizationSchema, faqSchema } from '@/data/schemaData';
 import { getAssetPath } from '@/lib/utils';
 
 const jakarta = Plus_Jakarta_Sans({
@@ -108,6 +108,10 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
         />
       </head>
       <body className={`${jakarta.variable} ${syne.variable} font-sans bg-dark-950 text-foreground antialiased selection:bg-brand-purple selection:text-white`}>

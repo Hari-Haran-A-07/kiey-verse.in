@@ -1,3 +1,5 @@
+import { FAQS } from './companyContent';
+
 export const organizationSchema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -66,4 +68,17 @@ export const organizationSchema = {
       }
     }
   ]
+};
+
+export const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": FAQS.map((faq) => ({
+    "@type": "Question",
+    "name": faq.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.answer
+    }
+  }))
 };
