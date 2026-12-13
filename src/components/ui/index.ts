@@ -4,6 +4,7 @@ export { Card, CardHeader, CardContent, CardFooter } from './Card';
 export { ErrorBoundary } from './ErrorBoundary';
 export { SectionWrapper, AnimatedSection } from './SectionWrapper';
 export { SectionHeading } from './SectionHeading';
+export { ScrollProgress } from './ScrollProgress';
 export {
   Skeleton,
   CardSkeleton,

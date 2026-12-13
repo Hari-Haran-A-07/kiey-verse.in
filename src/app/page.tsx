@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { BackgroundCanvas } from '@/components/background/BackgroundCanvas';
+import { ScrollProgress } from '@/components/ui/ScrollProgress';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { HeroSection } from '@/components/sections/HeroSection';
@@ -26,6 +27,9 @@ export default function HomePage() {
     <main className="relative min-h-screen bg-dark-950 text-foreground overflow-x-hidden selection:bg-brand-purple selection:text-white">
       {/* Global Intelligent Animated Background Canvas */}
       <BackgroundCanvas />
+
+      {/* Viewport Scroll Progress & Back-to-Top Action */}
+      <ScrollProgress />
 
       {/* Sticky Enterprise Navigation */}
       <Navbar />
