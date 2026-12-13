@@ -3,8 +3,9 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowUpRight, Sparkles } from 'lucide-react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { NAV_LINKS, COMPANY_INFO } from '@/data/companyContent';
 import { cn, getAssetPath } from '@/lib/utils';
 
@@ -12,13 +13,23 @@ export const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
+  const pathname = usePathname();
+  const isHome = pathname === '/' || pathname === '';
+
+  const resolveHref = (href: string) =>
+    !isHome && href.startsWith('#') ? `/${href}` : href;
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 30);
 
+      if (!isHome) {
+        setActiveSection('');
+        return;
+      }
+
       // Determine active section
-      const sections = NAV_LINKS.map(link => link.href.substring(1));
+      const sections = NAV_LINKS.map((link) => link.href.substring(1));
       const scrollPos = window.scrollY + 200;
 
       for (let i = sections.length - 1; i >= 0; i--) {
@@ -30,9 +41,10 @@ export const Navbar: React.FC = () => {
       }
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [isHome]);
 
   return (
     <>
@@ -74,7 +86,7 @@ export const Navbar: React.FC = () => {
               return (
                 <Link
                   key={link.label}
-                  href={link.href}
+                  href={resolveHref(link.href)}
                   className={cn(
                     "relative px-3.5 py-1.5 text-xs font-medium tracking-wide transition-colors rounded-full",
                     isActive
@@ -105,7 +117,7 @@ export const Navbar: React.FC = () => {
 
             {/* CTA */}
             <Link
-              href="#contact"
+              href={resolveHref('#contact')}
               className="relative inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-white bg-gradient-to-r from-brand-purple to-brand-violet hover:from-purple-600 hover:to-indigo-600 shadow-lg shadow-brand-purple/20 transition-all duration-300 hover:scale-[1.03] active:scale-[0.98]"
             >
               <span>Get in Touch</span>
@@ -117,6 +129,7 @@ export const Navbar: React.FC = () => {
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle Navigation Menu"
+            aria-expanded={mobileMenuOpen}
             className="lg:hidden p-2 rounded-xl bg-dark-900 border border-white/10 text-white hover:bg-dark-850 transition-colors"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -146,7 +159,7 @@ export const Navbar: React.FC = () => {
                   transition={{ delay: idx * 0.04 }}
                 >
                   <Link
-                    href={link.href}
+                    href={resolveHref(link.href)}
                     onClick={() => setMobileMenuOpen(false)}
                     className="flex items-center justify-between py-3 border-b border-white/[0.06] text-xl font-display font-bold text-white hover:text-brand-purple transition-colors"
                   >
@@ -167,7 +180,7 @@ export const Navbar: React.FC = () => {
               </div>
 
               <Link
-                href="#contact"
+                href={resolveHref('#contact')}
                 onClick={() => setMobileMenuOpen(false)}
                 className="w-full py-3.5 rounded-full text-center text-sm font-bold text-white bg-gradient-to-r from-brand-purple to-brand-violet shadow-lg shadow-brand-purple/20"
               >

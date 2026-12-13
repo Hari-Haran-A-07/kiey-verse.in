@@ -3,7 +3,7 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUp, Mail, Linkedin, Instagram, MapPin, Sparkles, ShieldCheck } from 'lucide-react';
+import { ArrowUp, Mail, Linkedin, Instagram, MapPin } from 'lucide-react';
 import { COMPANY_INFO, NAV_LINKS, SERVICES, INDUSTRIES } from '@/data/companyContent';
 import { getAssetPath } from '@/lib/utils';
 
@@ -83,7 +83,10 @@ export const Footer: React.FC = () => {
             <ul className="flex flex-col gap-2.5 text-sm text-dark-400">
               {NAV_LINKS.slice(0, 6).map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href} className="hover:text-white transition-colors">
+                  <Link
+                    href={link.href.startsWith('#') ? `/${link.href}` : link.href}
+                    className="hover:text-white transition-colors"
+                  >
                     {link.label}
                   </Link>
                 </li>
@@ -99,7 +102,7 @@ export const Footer: React.FC = () => {
             <ul className="flex flex-col gap-2.5 text-sm text-dark-400">
               {SERVICES.map((s) => (
                 <li key={s.id}>
-                  <Link href="#services" className="hover:text-white transition-colors">
+                  <Link href="/#services" className="hover:text-white transition-colors">
                     {s.title}
                   </Link>
                 </li>
@@ -115,7 +118,7 @@ export const Footer: React.FC = () => {
             <ul className="flex flex-col gap-2.5 text-sm text-dark-400">
               {INDUSTRIES.map((ind) => (
                 <li key={ind.id}>
-                  <Link href="#industries" className="hover:text-white transition-colors">
+                  <Link href="/#industries" className="hover:text-white transition-colors">
                     {ind.name}
                   </Link>
                 </li>
@@ -126,10 +129,16 @@ export const Footer: React.FC = () => {
 
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-dark-500">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1">
             <span>© {COMPANY_INFO.copyrightYear} {COMPANY_INFO.name}. All rights reserved.</span>
             <span className="hidden sm:inline">•</span>
-            <span className="text-dark-400 font-medium">Empowering Businesses with Manpower & Digital Growth</span>
+            <Link href="/privacy" className="text-dark-400 hover:text-white transition-colors">
+              Privacy Policy
+            </Link>
+            <span>•</span>
+            <Link href="/terms" className="text-dark-400 hover:text-white transition-colors">
+              Terms of Service
+            </Link>
           </div>
 
           <button
