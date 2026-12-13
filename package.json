@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test src/lib/validation.test.ts src/lib/seo.test.ts src/lib/utils.test.ts"
   },
   "dependencies": {
     "clsx": "^2.1.1",
