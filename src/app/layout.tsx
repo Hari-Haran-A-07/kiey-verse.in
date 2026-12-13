@@ -105,6 +105,7 @@ export default function RootLayout({
       <head>
         <link rel="icon" href={getAssetPath('/logo.png')} />
         <link rel="apple-touch-icon" href={getAssetPath('/logo.png')} />
+        <link rel="manifest" href={getAssetPath('/manifest.webmanifest')} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}

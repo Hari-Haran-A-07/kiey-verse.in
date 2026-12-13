@@ -1,0 +1,16 @@
+{
+  "name": "KIEY VERSE | Manpower & Digital Growth Partner",
+  "short_name": "KIEY VERSE",
+  "description": "Empowering businesses with skilled manpower resourcing, IT & Non-IT staffing, digital marketing, SEO, web development, and business consultation.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "500x500",
+      "type": "image/png"
+    }
+  ]
+}
