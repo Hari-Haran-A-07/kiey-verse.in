@@ -37,26 +37,25 @@ export const Badge: React.FC<BadgeProps> = ({
   animated = false,
   className,
 }) => {
-  const Comp = animated ? motion.span : 'span';
-  const animProps = animated
-    ? {
-        initial: { opacity: 0, scale: 0.9 },
-        animate: { opacity: 1, scale: 1 },
-        transition: { duration: 0.3 },
-      }
-    : {};
-
-  return (
-    <Comp
-      className={cn(
-        'inline-flex items-center gap-1.5 rounded-full border font-mono font-semibold uppercase tracking-wider',
-        variantStyles[variant],
-        sizeStyles[size],
-        className
-      )}
-      {...animProps}
-    >
-      {children}
-    </Comp>
+  const classes = cn(
+    'inline-flex items-center gap-1.5 rounded-full border font-mono font-semibold uppercase tracking-wider',
+    variantStyles[variant],
+    sizeStyles[size],
+    className
   );
+
+  if (animated) {
+    return (
+      <motion.span
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.3 }}
+        className={classes}
+      >
+        {children}
+      </motion.span>
+    );
+  }
+
+  return <span className={classes}>{children}</span>;
 };
