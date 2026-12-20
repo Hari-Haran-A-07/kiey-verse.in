@@ -46,12 +46,21 @@ export const ServicesEcosystemSection: React.FC = () => {
         {/* Interactive Capability Map Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mt-12">
           {/* Left Column: Interactive Service Selector Tabs */}
-          <div className="lg:col-span-5 flex flex-col gap-3">
+          <div
+            role="tablist"
+            aria-label="KIEY VERSE Core Services"
+            className="lg:col-span-5 flex flex-col gap-3"
+          >
             {SERVICES.map((service) => {
               const isActive = service.id === activeServiceId;
               return (
                 <button
                   key={service.id}
+                  id={`service-tab-${service.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-controls={`service-panel-${service.id}`}
                   onClick={() => setActiveServiceId(service.id)}
                   onMouseEnter={() => setActiveServiceId(service.id)}
                   className={cn(
@@ -114,6 +123,9 @@ export const ServicesEcosystemSection: React.FC = () => {
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeService.id}
+                id={`service-panel-${activeService.id}`}
+                role="tabpanel"
+                aria-labelledby={`service-tab-${activeService.id}`}
                 initial={{ opacity: 0, y: 15, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -15, scale: 0.98 }}
@@ -162,7 +174,7 @@ export const ServicesEcosystemSection: React.FC = () => {
                   </p>
 
                   {/* Capabilities List */}
-                  <div className="mb-8">
+                  <div className="mb-6">
                     <h4 className="text-xs font-mono uppercase tracking-widest text-dark-400 font-bold mb-4">
                       Core Key Capabilities:
                     </h4>
@@ -181,6 +193,26 @@ export const ServicesEcosystemSection: React.FC = () => {
                       ))}
                     </div>
                   </div>
+
+                  {/* Key Deliverables */}
+                  {activeService.deliverables.length > 0 && (
+                    <div className="mb-6">
+                      <h4 className="flex items-center gap-1.5 text-xs font-mono uppercase tracking-widest text-dark-400 font-bold mb-3">
+                        <Layers className="w-3.5 h-3.5" style={{ color: activeService.color }} />
+                        <span>Key Deliverables:</span>
+                      </h4>
+                      <div className="flex flex-wrap gap-2">
+                        {activeService.deliverables.map((item) => (
+                          <span
+                            key={item}
+                            className="px-3 py-1 rounded-full text-[11px] font-medium bg-dark-950 border border-white/10 text-dark-200"
+                          >
+                            {item}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
 
                   {/* Business Value Proposition */}
                   <div
