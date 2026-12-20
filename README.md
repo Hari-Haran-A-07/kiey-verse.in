@@ -45,7 +45,7 @@
 
 ### Prerequisites
 
-- Node.js 18+ 
+- Node.js 20+ (`.nvmrc` included)
 - npm or yarn
 
 ### Installation
@@ -71,26 +71,31 @@ Open [http://localhost:3000](http://localhost:3000) to view the site.
 | `npm run dev` | Start development server |
 | `npm run build` | Create production build |
 | `npm run start` | Start production server |
+| `npm run typecheck` | Run TypeScript compiler check (`tsc --noEmit`) |
+| `npm test` | Run Node unit test suite (`validation`, `seo`, `utils`, `companyContent`) |
 | `npm run lint` | Run ESLint |
 
 ## 📂 Project Structure
 
 ```
 kieyverse.in/
-├── public/               # Static assets (images, robots.txt, sitemap)
+├── .github/              # GitHub Actions workflows (CI & Pages) and templates
+├── public/               # Static assets (images, manifest, robots.txt, sitemap)
 ├── src/
-│   ├── app/              # Next.js App Router pages & layouts
+│   ├── app/              # Next.js App Router pages (/, /about, /services, /privacy, /terms)
 │   │   ├── api/          # API routes (contact form)
 │   │   ├── globals.css   # Global styles
-│   │   ├── layout.tsx    # Root layout with metadata & SEO
+│   │   ├── layout.tsx    # Root layout with metadata & JSON-LD schemas
 │   │   └── page.tsx      # Homepage
 │   ├── components/
 │   │   ├── background/   # Canvas background effects
 │   │   ├── layout/       # Navbar, Footer
-│   │   ├── sections/     # Page sections (Hero, About, Services, etc.)
-│   │   └── ui/           # Reusable UI components
-│   ├── data/             # Content data & schema
-│   ├── lib/              # Utility functions
+│   │   ├── sections/     # Page sections (Hero, About, Services, FAQ, Contact, etc.)
+│   │   └── ui/           # Reusable UI components (Button, Badge, Card, ScrollProgress, SkipToContent)
+│   ├── context/          # React context providers (ContactContext)
+│   ├── data/             # Content data, JSON-LD schemas, and data integrity tests
+│   ├── hooks/            # Custom React hooks
+│   ├── lib/              # Utility, validation, SEO helpers, and unit tests
 │   └── types/            # TypeScript type definitions
 ├── tailwind.config.ts    # Tailwind CSS configuration
 ├── tsconfig.json         # TypeScript configuration

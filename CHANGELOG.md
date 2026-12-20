@@ -4,6 +4,25 @@ All notable changes to the KIEY VERSE website will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.2.0] - 2026-12-20
+
+### Added
+- GitHub Actions CI workflow (`.github/workflows/ci.yml`), issue/PR templates, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `.editorconfig`, and `.nvmrc`
+- Dedicated `/services` and `/about` static routes with updated `sitemap.xml`
+- `OfferCatalog` structured data schema in `schemaData.ts`
+- `ContactContext` cross-section inquiry prefill and copy-email action in `ContactSection`
+- `SkipToContent` keyboard accessibility link and `#main-content` landmarks across pages
+- Unit tests for `companyContent` data integrity (`src/data/companyContent.test.ts`)
+
+### Changed
+- Added ARIA `tablist`/`tab`/`tabpanel` semantics and deliverables rendering in `ServicesEcosystemSection`
+- Added ARIA tabs and `useId()` SVG gradient ID in `DigitalGrowthEngineSection`
+- Enabled mobile slider controls and scroll boundary states in `IndustriesSection`
+- Cleaned unused imports and normalized heading hierarchy across page sections
+
+### Fixed
+- Added responsive SVG `viewBox` and unique gradient ID to `VisionGlobalSection` network arcs
+
 ## [2.1.0] - 2026-10-20
 
 ### Added
