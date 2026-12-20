@@ -14,7 +14,7 @@ export default function NotFound() {
     <div className="min-h-screen bg-dark-950 flex flex-col">
       <Navbar />
 
-      <main className="relative flex-1 flex items-center justify-center px-4 pt-28 pb-20">
+      <main id="main-content" className="relative flex-1 flex items-center justify-center px-4 pt-28 pb-20">
         {/* Ambient background */}
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[400px] bg-brand-purple/10 blur-[140px] pointer-events-none rounded-full" />
 

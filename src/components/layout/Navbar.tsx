@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { NAV_LINKS, COMPANY_INFO } from '@/data/companyContent';
 import { cn, getAssetPath } from '@/lib/utils';
+import { SkipToContent } from '@/components/ui/SkipToContent';
 
 export const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -48,6 +49,7 @@ export const Navbar: React.FC = () => {
 
   return (
     <>
+      <SkipToContent />
       <header
         className={cn(
           "fixed top-0 left-0 right-0 z-50 transition-all duration-500",

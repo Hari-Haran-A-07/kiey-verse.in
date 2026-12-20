@@ -26,7 +26,7 @@ export default function ServicesPage() {
     <div className="min-h-screen bg-dark-950 text-foreground flex flex-col">
       <Navbar />
 
-      <main className="flex-1 pt-32 pb-20">
+      <main id="main-content" className="flex-1 pt-32 pb-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-14">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-dark-900 border border-brand-purple/30 text-xs font-mono text-brand-purple uppercase tracking-wider mb-4">

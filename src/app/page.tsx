@@ -26,7 +26,7 @@ import { ContactSection } from '@/components/sections/ContactSection';
 export default function HomePage() {
   return (
     <ContactProvider>
-      <main className="relative min-h-screen bg-dark-950 text-foreground overflow-x-hidden selection:bg-brand-purple selection:text-white">
+      <main id="main-content" className="relative min-h-screen bg-dark-950 text-foreground overflow-x-hidden selection:bg-brand-purple selection:text-white">
       {/* Global Intelligent Animated Background Canvas */}
       <BackgroundCanvas />
 
