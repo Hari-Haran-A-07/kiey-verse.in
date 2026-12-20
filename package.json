@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "test": "node --test src/lib/validation.test.ts src/lib/seo.test.ts src/lib/utils.test.ts"
+    "test": "node --test src/lib/validation.test.ts src/lib/seo.test.ts src/lib/utils.test.ts src/data/companyContent.test.ts"
   },
   "dependencies": {
     "clsx": "^2.1.1",

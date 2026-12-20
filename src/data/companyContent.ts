@@ -1,4 +1,4 @@
-import { ServiceItem, LeaderProfile, IndustryItem, RecruitmentStep, StrategicStep, LearningStep, MetricItem, InsightItem, FAQItem } from '@/types';
+import type { ServiceItem, LeaderProfile, IndustryItem, RecruitmentStep, StrategicStep, LearningStep, MetricItem, InsightItem, FAQItem } from '@/types';
 
 export const COMPANY_INFO = {
   name: "KIEY VERSE",
