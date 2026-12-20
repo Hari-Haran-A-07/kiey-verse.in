@@ -1,4 +1,4 @@
-import { FAQS } from './companyContent';
+import { FAQS, SERVICES } from './companyContent';
 
 export const organizationSchema = {
   "@context": "https://schema.org",
@@ -68,6 +68,29 @@ export const organizationSchema = {
       }
     }
   ]
+};
+
+export const servicesCatalogSchema = {
+  "@context": "https://schema.org",
+  "@type": "OfferCatalog",
+  "name": "KIEY VERSE Enterprise Services",
+  "url": "https://kieyverse.in/services/",
+  "itemListElement": SERVICES.map((service, index) => ({
+    "@type": "Offer",
+    "position": index + 1,
+    "itemOffered": {
+      "@type": "Service",
+      "name": service.title,
+      "description": service.description,
+      "provider": {
+        "@id": "https://kieyverse.in/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "India"
+      }
+    }
+  }))
 };
 
 export const faqSchema = {
