@@ -1,11 +1,12 @@
 'use client';
 
-import React from 'react';
+import React, { useId } from 'react';
 import { motion } from 'framer-motion';
-import { Globe, MapPin, Sparkles, Compass, ArrowRight } from 'lucide-react';
+import { Globe, ArrowRight } from 'lucide-react';
 import { COMPANY_INFO } from '@/data/companyContent';
 
 export const VisionGlobalSection: React.FC = () => {
+  const globeGradientId = useId();
   return (
     <section id="vision" className="relative py-32 border-t border-white/[0.06] overflow-hidden bg-dark-950">
       {/* Immersive world network background light */}
@@ -55,18 +56,43 @@ export const VisionGlobalSection: React.FC = () => {
           {/* Subtle World Map SVG Geometry */}
           <div className="relative h-64 sm:h-80 w-full flex items-center justify-center">
             {/* SVG Connecting Arcs */}
-            <svg className="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <svg
+              className="absolute inset-0 w-full h-full pointer-events-none"
+              viewBox="0 0 1000 320"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
               <defs>
-                <linearGradient id="globeGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <linearGradient id={globeGradientId} x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stopColor="#A100FF" stopOpacity="0.8" />
                   <stop offset="100%" stopColor="#06B6D4" stopOpacity="0.8" />
                 </linearGradient>
               </defs>
 
-              {/* Connecting Global Arcs from Madurai / South India */}
-              <path d="M 520,180 Q 420,100 240,120" fill="none" stroke="url(#globeGrad1)" strokeWidth="1.5" strokeDasharray="4 4" className="animate-pulse" />
-              <path d="M 520,180 Q 650,90 760,140" fill="none" stroke="url(#globeGrad1)" strokeWidth="1.5" strokeDasharray="4 4" className="animate-pulse" />
-              <path d="M 520,180 Q 500,240 450,280" fill="none" stroke="url(#globeGrad1)" strokeWidth="1.5" strokeDasharray="4 4" />
+              {/* Connecting Global Arcs from Madurai HQ (500, 160) to regional/global nodes */}
+              <path
+                d="M 500,160 Q 375,70 250,80"
+                fill="none"
+                stroke={`url(#${globeGradientId})`}
+                strokeWidth="1.5"
+                strokeDasharray="4 4"
+                className="animate-pulse"
+              />
+              <path
+                d="M 500,160 Q 625,70 750,80"
+                fill="none"
+                stroke={`url(#${globeGradientId})`}
+                strokeWidth="1.5"
+                strokeDasharray="4 4"
+                className="animate-pulse"
+              />
+              <path
+                d="M 500,160 Q 500,235 450,285"
+                fill="none"
+                stroke={`url(#${globeGradientId})`}
+                strokeWidth="1.5"
+                strokeDasharray="4 4"
+              />
             </svg>
 
             {/* Hub Node: Madurai HQ */}
@@ -101,9 +127,9 @@ export const VisionGlobalSection: React.FC = () => {
 
           <div className="pt-8 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
             <div>
-              <h4 className="text-lg font-bold font-display text-white">
+              <h3 className="text-lg font-bold font-display text-white">
                 Fostering Long-Term Value-Driven Partnerships
-              </h4>
+              </h3>
               <p className="text-dark-400 text-xs mt-1">
                 Built on mutual trust, transparent governance, and relentless focus on measurable impact.
               </p>
