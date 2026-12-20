@@ -8,9 +8,11 @@ import {
 } from 'lucide-react';
 import { INDUSTRIES } from '@/data/companyContent';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { useContactPrefill } from '@/context/ContactContext';
 
 export const IndustriesSection: React.FC = () => {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const contactContext = useContactPrefill();
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
 
@@ -156,13 +158,18 @@ export const IndustriesSection: React.FC = () => {
 
               <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between">
                 <span className="text-xs text-dark-400">Industry Track</span>
-                <a
-                  href="#contact"
+                <button
+                  type="button"
+                  onClick={() =>
+                    contactContext?.selectAndScrollToContact({
+                      note: `Interested in KIEY VERSE solutions for the ${ind.name} sector.`,
+                    })
+                  }
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-white group-hover:text-brand-purple transition-colors"
                 >
                   <span>Inquire Sector</span>
                   <ArrowRight className="w-3.5 h-3.5" />
-                </a>
+                </button>
               </div>
             </motion.div>
           ))}

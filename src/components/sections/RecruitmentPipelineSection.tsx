@@ -6,10 +6,12 @@ import {
   FileCheck, Search, ShieldCheck, UserCheck, Award, TrendingUp, 
   ArrowRight, Users, CheckCircle2, Zap 
 } from 'lucide-react';
-import { RECRUITMENT_WORKFLOW } from '@/data/companyContent';
+import { RECRUITMENT_WORKFLOW, SERVICES } from '@/data/companyContent';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { useContactPrefill } from '@/context/ContactContext';
 
 export const RecruitmentPipelineSection: React.FC = () => {
+  const contactContext = useContactPrefill();
   const getIcon = (iconName: string, className: string) => {
     switch (iconName) {
       case 'FileCheck': return <FileCheck className={className} />;
@@ -103,13 +105,18 @@ export const RecruitmentPipelineSection: React.FC = () => {
             </p>
           </div>
 
-          <a
-            href="#contact"
+          <button
+            type="button"
+            onClick={() =>
+              contactContext?.selectAndScrollToContact({
+                service: SERVICES[0].title,
+              })
+            }
             className="px-8 py-4 rounded-full text-sm font-bold text-white bg-gradient-to-r from-brand-purple to-brand-violet hover:shadow-xl hover:shadow-brand-purple/30 transition-all flex items-center gap-2 shrink-0 hover:scale-105"
           >
             <span>Find The Right Talent</span>
             <ArrowRight className="w-4 h-4" />
-          </a>
+          </button>
         </div>
       </div>
     </section>

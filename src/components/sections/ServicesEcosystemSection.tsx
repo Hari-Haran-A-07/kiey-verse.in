@@ -9,9 +9,11 @@ import {
 import { SERVICES } from '@/data/companyContent';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { cn } from '@/lib/utils';
+import { useContactPrefill } from '@/context/ContactContext';
 
 export const ServicesEcosystemSection: React.FC = () => {
   const [activeServiceId, setActiveServiceId] = useState(SERVICES[0].id);
+  const contactContext = useContactPrefill();
 
   const activeService = SERVICES.find((s) => s.id === activeServiceId) || SERVICES[0];
 
@@ -237,14 +239,19 @@ export const ServicesEcosystemSection: React.FC = () => {
                   <span className="text-xs text-dark-400">
                     Ready to deploy this capability?
                   </span>
-                  <a
-                    href="#contact"
+                  <button
+                    type="button"
+                    onClick={() =>
+                      contactContext?.selectAndScrollToContact({
+                        service: activeService.title,
+                      })
+                    }
                     className="w-full sm:w-auto px-6 py-3 rounded-full text-xs font-bold text-white flex items-center justify-center gap-2 transition-transform hover:scale-105 shadow-lg"
                     style={{ backgroundColor: activeService.color }}
                   >
                     <span>Request Service Consultation</span>
                     <ArrowRight className="w-3.5 h-3.5" />
-                  </a>
+                  </button>
                 </div>
               </motion.div>
             </AnimatePresence>

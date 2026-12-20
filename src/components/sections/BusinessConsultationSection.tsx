@@ -6,10 +6,12 @@ import {
   Search, Compass, Rocket, Activity, Maximize2, 
   ArrowRight, ShieldCheck, CheckCircle2, Sparkles 
 } from 'lucide-react';
-import { STRATEGIC_FRAMEWORK, ENGAGEMENT_MODELS } from '@/data/companyContent';
+import { STRATEGIC_FRAMEWORK, ENGAGEMENT_MODELS, SERVICES } from '@/data/companyContent';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { useContactPrefill } from '@/context/ContactContext';
 
 export const BusinessConsultationSection: React.FC = () => {
+  const contactContext = useContactPrefill();
   const getIcon = (iconName: string, className: string) => {
     switch (iconName) {
       case 'Search': return <Search className={className} />;
@@ -133,13 +135,22 @@ export const BusinessConsultationSection: React.FC = () => {
                   <p className="text-xs text-dark-400 italic">
                     {model.highlight}
                   </p>
-                  <a
-                    href="#contact"
+                  <button
+                    type="button"
+                    onClick={() =>
+                      contactContext?.selectAndScrollToContact({
+                        service: SERVICES[3].title,
+                        engagementModel:
+                          model.id === 'barter-model'
+                            ? 'Mutual Growth Barter Model'
+                            : 'Direct Paid Solutions',
+                      })
+                    }
                     className="w-full py-3.5 rounded-full text-center text-xs font-bold text-white transition-all shadow-lg hover:scale-[1.02]"
                     style={{ backgroundColor: model.color }}
                   >
                     Select This Engagement Model
-                  </a>
+                  </button>
                 </div>
               </motion.div>
             ))}
