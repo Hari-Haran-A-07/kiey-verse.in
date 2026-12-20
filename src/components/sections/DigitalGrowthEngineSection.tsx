@@ -1,10 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useId, useState } from 'react';
 import { 
-  TrendingUp, BarChart3, Search, Share2, Target, Globe, 
-  ArrowUpRight, Zap, CheckCircle2 
+  BarChart3, Search, Share2, Target, 
+  ArrowUpRight, CheckCircle2 
 } from 'lucide-react';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { cn } from '@/lib/utils';
@@ -50,6 +49,7 @@ const CHANNELS = [
 
 export const DigitalGrowthEngineSection: React.FC = () => {
   const [activeChannelId, setActiveChannelId] = useState(CHANNELS[0].id);
+  const gradientId = useId();
   const activeChannel = CHANNELS.find((c) => c.id === activeChannelId) || CHANNELS[0];
 
   return (
@@ -69,13 +69,22 @@ export const DigitalGrowthEngineSection: React.FC = () => {
         {/* Visualized Growth Engine Console */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch mt-12">
           {/* Left Column: Channel Selectors */}
-          <div className="lg:col-span-5 flex flex-col gap-3">
+          <div
+            role="tablist"
+            aria-label="Digital Growth Channels"
+            className="lg:col-span-5 flex flex-col gap-3"
+          >
             {CHANNELS.map((ch) => {
               const isActive = ch.id === activeChannelId;
               const Icon = ch.icon;
               return (
                 <button
                   key={ch.id}
+                  id={`channel-tab-${ch.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-controls={`channel-panel-${ch.id}`}
                   onClick={() => setActiveChannelId(ch.id)}
                   className={cn(
                     "text-left p-5 rounded-2xl border transition-all duration-300 flex items-center justify-between group",
@@ -109,7 +118,12 @@ export const DigitalGrowthEngineSection: React.FC = () => {
 
           {/* Right Column: Interactive Engine Visualizer & Live Graph */}
           <div className="lg:col-span-7">
-            <div className="h-full p-8 sm:p-10 rounded-3xl bg-dark-900 border border-white/10 shadow-2xl relative overflow-hidden flex flex-col justify-between">
+            <div
+              id={`channel-panel-${activeChannel.id}`}
+              role="tabpanel"
+              aria-labelledby={`channel-tab-${activeChannel.id}`}
+              className="h-full p-8 sm:p-10 rounded-3xl bg-dark-900 border border-white/10 shadow-2xl relative overflow-hidden flex flex-col justify-between"
+            >
               {/* Internal ambient glow */}
               <div
                 className="absolute top-0 right-0 w-72 h-72 rounded-full blur-[100px] pointer-events-none opacity-25"
@@ -146,14 +160,14 @@ export const DigitalGrowthEngineSection: React.FC = () => {
                   <div className="h-28 w-full relative flex items-end">
                     <svg className="w-full h-full overflow-visible" viewBox="0 0 400 100" preserveAspectRatio="none">
                       <defs>
-                        <linearGradient id="chartGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <linearGradient id={gradientId} x1="0%" y1="0%" x2="0%" y2="100%">
                           <stop offset="0%" stopColor={activeChannel.color} stopOpacity="0.4" />
                           <stop offset="100%" stopColor={activeChannel.color} stopOpacity="0.0" />
                         </linearGradient>
                       </defs>
                       <path
                         d="M 0,90 Q 80,85 140,55 T 260,35 T 400,10 L 400,100 L 0,100 Z"
-                        fill="url(#chartGrad)"
+                        fill={`url(#${gradientId})`}
                       />
                       <path
                         d="M 0,90 Q 80,85 140,55 T 260,35 T 400,10"
