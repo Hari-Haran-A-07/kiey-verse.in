@@ -134,9 +134,9 @@ export const IndustriesSection: React.FC = () => {
                   </span>
                 </div>
 
-                <h4 className="text-2xl font-bold font-display text-white mb-2">
+                <h3 className="text-2xl font-bold font-display text-white mb-2">
                   {ind.name}
-                </h4>
+                </h3>
                 <p className="text-xs text-brand-purple font-semibold mb-3">
                   {ind.tagline}
                 </p>

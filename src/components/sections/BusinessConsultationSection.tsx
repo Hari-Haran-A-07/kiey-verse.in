@@ -4,7 +4,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { 
   Search, Compass, Rocket, Activity, Maximize2, 
-  ArrowRight, ShieldCheck, CheckCircle2, Sparkles 
+  CheckCircle2
 } from 'lucide-react';
 import { STRATEGIC_FRAMEWORK, ENGAGEMENT_MODELS, SERVICES } from '@/data/companyContent';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -57,9 +57,9 @@ export const BusinessConsultationSection: React.FC = () => {
                   </div>
                 </div>
 
-                <h4 className="text-lg font-bold font-display text-white mb-2">
+                <h3 className="text-lg font-bold font-display text-white mb-2">
                   {step.title}
-                </h4>
+                </h3>
 
                 <p className="text-dark-400 text-xs leading-relaxed mb-4">
                   {step.description}

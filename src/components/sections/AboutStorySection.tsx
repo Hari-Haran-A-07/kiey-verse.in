@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Target, Zap, Shield, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Target, Zap, CheckCircle2 } from 'lucide-react';
 import { COMPANY_INFO } from '@/data/companyContent';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 
@@ -78,9 +78,9 @@ export const AboutStorySection: React.FC = () => {
                 <span className="text-xs font-mono uppercase tracking-wider text-brand-purple font-bold">
                   Our Mission
                 </span>
-                <h4 className="text-xl font-bold font-display text-white mt-1 mb-2">
+                <h3 className="text-xl font-bold font-display text-white mt-1 mb-2">
                   {COMPANY_INFO.mission}
-                </h4>
+                </h3>
                 <p className="text-dark-400 text-sm leading-relaxed">
                   We engineer tailored talent acquisition pipelines and bespoke digital marketing systems that ensure modern organizations never stall on human capability or market reach.
                 </p>
@@ -96,9 +96,9 @@ export const AboutStorySection: React.FC = () => {
                 <span className="text-xs font-mono uppercase tracking-wider text-brand-cyan font-bold">
                   Our Drive & Philosophy
                 </span>
-                <h4 className="text-xl font-bold font-display text-white mt-1 mb-2">
+                <h3 className="text-xl font-bold font-display text-white mt-1 mb-2">
                   {COMPANY_INFO.drive}
-                </h4>
+                </h3>
                 <p className="text-dark-400 text-sm leading-relaxed">
                   We believe true business compounding stems from disciplined execution, transparent governance, and custom-engineered solutions rather than cookie-cutter templates.
                 </p>

@@ -1,8 +1,7 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
-import { ShieldCheck, Handshake, Building, Award, CheckCircle } from 'lucide-react';
+import { ShieldCheck, Building } from 'lucide-react';
 import { TRUST_PARTNERS } from '@/data/companyContent';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 

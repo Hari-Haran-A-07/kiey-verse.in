@@ -4,7 +4,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { 
   FileCheck, Search, ShieldCheck, UserCheck, Award, TrendingUp, 
-  ArrowRight, Users, CheckCircle2, Zap 
+  ArrowRight, CheckCircle2
 } from 'lucide-react';
 import { RECRUITMENT_WORKFLOW, SERVICES } from '@/data/companyContent';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -74,9 +74,9 @@ export const RecruitmentPipelineSection: React.FC = () => {
                   </span>
                 </div>
 
-                <h4 className="text-xl font-bold font-display text-white mb-3">
+                <h3 className="text-xl font-bold font-display text-white mb-3">
                   {step.title}
-                </h4>
+                </h3>
 
                 <p className="text-dark-400 text-sm leading-relaxed mb-6">
                   {step.description}
@@ -97,9 +97,9 @@ export const RecruitmentPipelineSection: React.FC = () => {
             <span className="text-xs font-mono uppercase tracking-widest text-brand-purple font-bold">
               Comprehensive Staffing Models
             </span>
-            <h4 className="text-2xl sm:text-3xl font-black font-display text-white">
+            <h3 className="text-2xl sm:text-3xl font-black font-display text-white">
               Need IT, Non-IT, or Bulk Staffing at Scale?
-            </h4>
+            </h3>
             <p className="text-dark-400 text-sm max-w-xl">
               From individual niche technical specialists to bulk regional recruitment drives, our dedicated talent team manages vetting, compliance, and onboarding.
             </p>

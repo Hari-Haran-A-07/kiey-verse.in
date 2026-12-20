@@ -44,9 +44,9 @@ export const MetricsSection: React.FC = () => {
                   )}
                 </div>
 
-                <h4 className="text-base font-bold font-display text-white mb-1">
+                <h3 className="text-base font-bold font-display text-white mb-1">
                   {metric.label}
-                </h4>
+                </h3>
                 <p className="text-xs text-dark-400 font-medium mb-4">
                   {metric.sublabel}
                 </p>

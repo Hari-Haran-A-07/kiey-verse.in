@@ -3,7 +3,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { Linkedin, Sparkles, CheckCircle2, ArrowUpRight } from 'lucide-react';
+import { CheckCircle2, ArrowUpRight } from 'lucide-react';
 import { LEADERS, COMPANY_INFO } from '@/data/companyContent';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { getAssetPath } from '@/lib/utils';

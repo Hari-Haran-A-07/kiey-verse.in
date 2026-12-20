@@ -4,7 +4,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { 
   BookOpen, Terminal, Layers, UserCheck, Award, 
-  ArrowRight, CheckCircle2, Sparkles 
+  Sparkles 
 } from 'lucide-react';
 import { LEARNING_PATHWAY } from '@/data/companyContent';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -59,9 +59,9 @@ export const SkillDevelopmentSection: React.FC = () => {
                   {getIcon(item.icon, "w-5 h-5")}
                 </div>
 
-                <h4 className="text-lg font-bold font-display text-white mb-2">
+                <h3 className="text-lg font-bold font-display text-white mb-2">
                   {item.title}
-                </h4>
+                </h3>
 
                 <p className="text-dark-400 text-xs leading-relaxed">
                   {item.description}
