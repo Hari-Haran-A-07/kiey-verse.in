@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { 
   Rocket, Factory, Car, GraduationCap, ShoppingBag, Building2, 
@@ -11,6 +11,21 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 
 export const IndustriesSection: React.FC = () => {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+
+  const updateScrollButtons = useCallback(() => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 8);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 8);
+  }, []);
+
+  useEffect(() => {
+    updateScrollButtons();
+    window.addEventListener('resize', updateScrollButtons, { passive: true });
+    return () => window.removeEventListener('resize', updateScrollButtons);
+  }, [updateScrollButtons]);
 
   const scroll = (direction: 'left' | 'right') => {
     if (scrollContainerRef.current) {
@@ -47,18 +62,22 @@ export const IndustriesSection: React.FC = () => {
             className="mb-0 max-w-2xl"
           />
 
-          {/* Desktop Slider Arrows */}
-          <div className="hidden md:flex items-center gap-3 mt-6 md:mt-0">
+          {/* Slider Arrows */}
+          <div className="flex items-center gap-3 mt-6 md:mt-0">
             <button
+              type="button"
               onClick={() => scroll('left')}
-              className="w-12 h-12 rounded-full bg-dark-900 border border-white/10 flex items-center justify-center text-white hover:border-brand-violet/50 hover:bg-brand-violet/10 transition-all"
+              disabled={!canScrollLeft}
+              className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-dark-900 border border-white/10 flex items-center justify-center text-white hover:border-brand-violet/50 hover:bg-brand-violet/10 transition-all disabled:opacity-35 disabled:cursor-not-allowed"
               aria-label="Previous Industry"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
             <button
+              type="button"
               onClick={() => scroll('right')}
-              className="w-12 h-12 rounded-full bg-dark-900 border border-white/10 flex items-center justify-center text-white hover:border-brand-violet/50 hover:bg-brand-violet/10 transition-all"
+              disabled={!canScrollRight}
+              className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-dark-900 border border-white/10 flex items-center justify-center text-white hover:border-brand-violet/50 hover:bg-brand-violet/10 transition-all disabled:opacity-35 disabled:cursor-not-allowed"
               aria-label="Next Industry"
             >
               <ChevronRight className="w-5 h-5" />
@@ -69,6 +88,7 @@ export const IndustriesSection: React.FC = () => {
         {/* Horizontal Scrolling Industry Cards */}
         <div
           ref={scrollContainerRef}
+          onScroll={updateScrollButtons}
           className="flex gap-6 overflow-x-auto pb-8 pt-2 scrollbar-none snap-x snap-mandatory"
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
         >
