@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import {
   Mail,
@@ -11,14 +11,20 @@ import {
   CheckCircle2,
   Sparkles,
   AlertCircle,
+  Copy,
+  Check,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { COMPANY_INFO, SERVICES } from '@/data/companyContent';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { validateContactForm } from '@/lib/validation';
 import { API_ROUTES } from '@/lib/constants';
+import { useContactPrefill } from '@/context/ContactContext';
+import { useCopyToClipboard } from '@/hooks';
 
 export const ContactSection: React.FC = () => {
+  const contactContext = useContactPrefill();
+  const { copied, copy } = useCopyToClipboard();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -32,6 +38,20 @@ export const ContactSection: React.FC = () => {
   const [usedMailFallback, setUsedMailFallback] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+
+  useEffect(() => {
+    const prefill = contactContext?.prefill;
+    if (!prefill) return;
+
+    setFormData((prev) => ({
+      ...prev,
+      service: prefill.service ?? prev.service,
+      engagementModel: prefill.engagementModel ?? prev.engagementModel,
+      message:
+        prefill.note && !prev.message.trim() ? prefill.note : prev.message,
+    }));
+    setIsSubmitted(false);
+  }, [contactContext?.prefill]);
 
   const buildMailtoHref = () => {
     const subject = `[KIEY VERSE Inquiry] ${formData.service} - ${formData.name.trim()}`;
@@ -154,20 +174,40 @@ export const ContactSection: React.FC = () => {
 
               <div className="space-y-5">
                 {/* Email */}
-                <a
-                  href={`mailto:${COMPANY_INFO.email}`}
-                  className="p-4 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-brand-purple/50 flex items-center gap-4 transition-all group"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-brand-purple/15 border border-brand-purple/30 flex items-center justify-center text-brand-purple group-hover:scale-110 transition-transform">
-                    <Mail className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="text-xs text-dark-400 font-medium">Official Inquiries</div>
-                    <div className="text-sm font-bold text-white group-hover:text-brand-purple transition-colors">
-                      {COMPANY_INFO.email}
+                <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-brand-purple/50 flex items-center justify-between gap-3 transition-all group">
+                  <a
+                    href={`mailto:${COMPANY_INFO.email}`}
+                    className="flex items-center gap-4 min-w-0 flex-1"
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-brand-purple/15 border border-brand-purple/30 flex items-center justify-center text-brand-purple group-hover:scale-110 transition-transform shrink-0">
+                      <Mail className="w-5 h-5" />
                     </div>
-                  </div>
-                </a>
+                    <div className="min-w-0">
+                      <div className="text-xs text-dark-400 font-medium">Official Inquiries</div>
+                      <div className="text-sm font-bold text-white group-hover:text-brand-purple transition-colors truncate">
+                        {COMPANY_INFO.email}
+                      </div>
+                    </div>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => copy(COMPANY_INFO.email)}
+                    aria-label={copied ? 'Email copied to clipboard' : 'Copy email address'}
+                    className="px-2.5 py-1.5 rounded-lg bg-dark-950 border border-white/10 text-[11px] font-mono text-dark-300 hover:text-white hover:border-brand-purple/40 transition-colors inline-flex items-center gap-1.5 shrink-0"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-brand-lime" />
+                        <span className="text-brand-lime">Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5" />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </button>
+                </div>
 
                 {/* LinkedIn */}
                 <a

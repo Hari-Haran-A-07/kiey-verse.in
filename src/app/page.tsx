@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { ContactProvider } from '@/context/ContactContext';
 import { BackgroundCanvas } from '@/components/background/BackgroundCanvas';
 import { ScrollProgress } from '@/components/ui/ScrollProgress';
 import { Navbar } from '@/components/layout/Navbar';
@@ -24,7 +25,8 @@ import { ContactSection } from '@/components/sections/ContactSection';
 
 export default function HomePage() {
   return (
-    <main className="relative min-h-screen bg-dark-950 text-foreground overflow-x-hidden selection:bg-brand-purple selection:text-white">
+    <ContactProvider>
+      <main className="relative min-h-screen bg-dark-950 text-foreground overflow-x-hidden selection:bg-brand-purple selection:text-white">
       {/* Global Intelligent Animated Background Canvas */}
       <BackgroundCanvas />
 
@@ -87,6 +89,7 @@ export default function HomePage() {
 
       {/* Grand Enterprise Footer */}
       <Footer />
-    </main>
+      </main>
+    </ContactProvider>
   );
 }
